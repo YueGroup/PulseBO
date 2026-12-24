@@ -34,7 +34,7 @@ To account for solvent-constrained librational motion, the translational and rot
 
 Each calculation directory contains:
 
-- ORCA input files (`.inp`)
+- ORCA input files (`input.in`)
 - ORCA output files (`.out`)
 - Optimized geometries (`.xyz`)
 - Wavefunction files (`.gbw`)

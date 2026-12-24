@@ -4,10 +4,10 @@ This document records the current internal workflow and assumptions needed to re
 
 ## Data input
 
-The configured input file is:
+The configured input file (`EXCEL_FILE` in `src/config.py`) is the shared dataset at the repository root:
 
 ```text
-data/raw/cleaned_data.xlsx
+../data/cleaned_data.xlsx
 ```
 
 The configured sheet is `0`. Column names are stripped before feature engineering.
@@ -18,10 +18,10 @@ Core columns used by the workflow include:
 - `Von (ms)`
 - `Voff (ms)`
 - `Total Von (s)`
-- `Total amount of deposition (moles)`
+- `Total amount of deposition (ppm)`
 - `Co selectivity`
 
-Rows with missing values in required model-specific columns are dropped inside the relevant training or validation function.
+Runs with deposition below `FEASIBILITY_THRESHOLD` (0.2942 ppm) are excluded, leaving 190 of the 285 runs. Rows with missing values in required model-specific columns are dropped inside the relevant training or validation function.
 
 ## Randomness
 
@@ -39,9 +39,9 @@ Candidate generation uses NumPy's `default_rng` initialized from `RANDOM_SEED`.
 
 Run:
 
-```powershell
-python scripts\01_validate_models.py
-python scripts\02_select_best_gp.py
+```bash
+python scripts/01_validate_models.py
+python scripts/02_select_best_gp.py
 ```
 
 This selects:
@@ -56,9 +56,9 @@ The deposition model is selected from raw-deposition validation rows.
 
 Run:
 
-```powershell
-python scripts\03_evaluate_deployed_stack_config.py
-python scripts\04_compare_validation_folds.py
+```bash
+python scripts/03_evaluate_deployed_stack_config.py
+python scripts/04_compare_validation_folds.py
 ```
 
 The deployed stack uses:
@@ -74,18 +74,20 @@ Current key artifact hashes are:
 
 ```text
 results/validation/validation_summary.xlsx
-SHA256 0545AB056C6244EE515D1E59B2A96F67E56F9E75CD97F31136E39769A380C70C
+SHA256 F42ED5C39E9C1902C76BC7BCDAA2D98A29798BF8E1DB0A2003FC1846123C2D4E
 
 results/validation/validation_all_fold_results.xlsx
-SHA256 D535FDDC01F6CA98FE2B026846E50170064C928E167471C1C36C968AE0CB498A
+SHA256 6F4D93BD6F3C6CD6667700A9518677B81E106C146D20DAC632AF48602D4BECF5
 
 results/validation/deployed_stack_config/deployed_stack_summary.xlsx
-SHA256 03EDEAE8D1E851AFE5BC5B0F3AFA82ADAB821B0063E479F2B59849D3857F18D4
+SHA256 80E1D0A6014B4425907AB7E71518337DB1F2CFFF6AAD47B14F5D6FF49B8E798C
 
 results/validation/validation_per_fold_comparison_summary.xlsx
-SHA256 859CD2F8E93A9649F333FB76D3785D63A056872DC743C1BAEB152F46FE3A0B48
+SHA256 8C54E882C211E609FA933FCB62CF882CD92A3A3CCFE691AC4E2CAA57A6D00CC6
 ```
 
 Refresh these hashes only after an intentional rerun that changes the saved validation artifacts.
+They identify the committed files; because `.xlsx` files store the time they were written, a
+rerun produces new hashes even when every value matches, so compare values to check a rerun.
 
 

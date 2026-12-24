@@ -1,30 +1,32 @@
-# Gaussian-process workflow for pulsed electrodeposition
+# Model 2: Deployed stacked mechanistic model (DSMM)
 
-This repository contains an internal scientific Python workflow for modeling cobalt/nickel separation experiments using pulsed electrodeposition features, Gaussian-process regression, and Bayesian-optimization candidate scoring.
+This directory contains Model 2 of [PulseBO](../README.md): a scientific Python workflow for modeling cobalt/nickel separation experiments using pulsed electrodeposition features, Gaussian-process regression, and Bayesian-optimization candidate scoring. A deposition GP predicts deposition from the pulse parameters, and that prediction is fed into the selectivity GP (the deployed stack).
 
 
-## Repository layout
+## Directory layout
 
 ```text
 src/          Shared Python modules for features, models, validation, plotting, and BO logic
 scripts/      Command-line entry points for validation, configuration selection, plotting, and candidates
-data/         Internal input data
 results/      Generated validation outputs, candidate tables, and figures
 tests/        Characterization tests for current behavior
-archive/      Historical working files retained for reference
+docs/         Reproducibility notes
 ```
+
+The input data is the shared repository dataset, `../data/cleaned_data.xlsx` (see Data Configuration).
 
 ## Environment
 
-Create and activate a Python environment, then install the recorded dependencies:
+Model 2 pins different library versions from Model 1 (`pulse_bo`), so give it its own environment. From this directory:
 
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+source .venv/bin/activate          # Linux/Mac
+# .\.venv\Scripts\Activate.ps1     # Windows PowerShell
 python -m pip install -r requirements.txt
 ```
 
-The repository has been developed on Windows with Excel files read through `openpyxl`.
+The workflow was developed on Windows with Excel files read through `openpyxl`; the commands below work on any OS.
 
 ## Data Configuration
 
@@ -53,11 +55,11 @@ Change these values only when intentionally starting a new scientific run.
 
 Run the core reproducibility workflow in this order:
 
-```powershell
-python scripts\01_validate_models.py
-python scripts\02_select_best_gp.py
-python scripts\03_evaluate_deployed_stack_config.py
-python scripts\04_compare_validation_folds.py
+```bash
+python scripts/01_validate_models.py
+python scripts/02_select_best_gp.py
+python scripts/03_evaluate_deployed_stack_config.py
+python scripts/04_compare_validation_folds.py
 ```
 
 The default validation run selects component models only:
@@ -74,8 +76,8 @@ The deployed stack is evaluated separately with:
 
 Run the old stacked-kernel grid only as an explicit diagnostic:
 
-```powershell
-python scripts\01_validate_models.py --include-stack-grid
+```bash
+python scripts/01_validate_models.py --include-stack-grid
 ```
 
 ## Routine Retraining
@@ -87,53 +89,56 @@ to intentionally revalidate kernels and hyperparameters.
 
 Routine update:
 
-```powershell
-python scripts\03_evaluate_deployed_stack_config.py
-python scripts\04_compare_validation_folds.py
-python scripts\05_run_bo_candidates.py
+```bash
+python scripts/03_evaluate_deployed_stack_config.py
+python scripts/04_compare_validation_folds.py
+python scripts/05_run_bo_candidates.py
 ```
 
 Architecture revalidation:
 
-```powershell
-python scripts\01_validate_models.py
-python scripts\02_select_best_gp.py
-python scripts\03_evaluate_deployed_stack_config.py
-python scripts\04_compare_validation_folds.py
-python scripts\05_run_bo_candidates.py
+```bash
+python scripts/01_validate_models.py
+python scripts/02_select_best_gp.py
+python scripts/03_evaluate_deployed_stack_config.py
+python scripts/04_compare_validation_folds.py
+python scripts/05_run_bo_candidates.py
 ```
 
-`scripts\01_validate_models.py` and `scripts\02_select_best_gp.py` may change
+`scripts/01_validate_models.py` and `scripts/02_select_best_gp.py` may change
 the selected kernel, `alpha`, restart settings, and deployed-stack
 configuration. Use them only when changing or revalidating the model-selection
 basis, not for ordinary retraining after a new experimental batch.
 
 ## Analyses
 
-```powershell
-python scripts\05_run_bo_candidates.py
-python scripts\06_baseline_comparison.py
-python scripts\07_ablation_tests.py
-python scripts\08_monte_carlo_error_propagation.py
-python scripts\09_bootstrap_error_propagation.py
-python scripts\10_make_plots.py
-python scripts\11_plot_deployed_stack_parity.py
-python scripts\12_check_validation_outputs.py
+```bash
+python scripts/05_run_bo_candidates.py
+python scripts/06_baseline_comparison.py
+python scripts/07_ablation_tests.py
+python scripts/08_monte_carlo_error_propagation.py
+python scripts/09_bootstrap_error_propagation.py
+python scripts/10_make_plots.py
+python scripts/11_plot_deployed_stack_parity.py
+python scripts/12_check_validation_outputs.py
 ```
+
+Deposition-uncertainty propagation is reported from the Monte Carlo analysis
+(`08`, results in `results/validation/monte_carlo_error_propagation/`); `09` is
+the earlier nested-bootstrap variant.
 
 
 ## Tests
 
 The tests are characterization tests. They are intended to protect current scientific behavior, not redefine it.
 
-```powershell
+```bash
 python -m unittest discover -s tests
 ```
 
 For reviewer-facing checks that do not modify scientific outputs, run:
 
-```powershell
+```bash
 python -m compileall -q src scripts tests
-python scripts\12_check_validation_outputs.py
+python scripts/12_check_validation_outputs.py
 ```
-
