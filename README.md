@@ -56,7 +56,7 @@ The `rdf_analysis/` directory contains MD simulation input files and analysis sc
 - openpyxl (Excel IO)
 - matplotlib, seaborn (plotting)
 
-Model 1 and Model 2 pin different library versions (Model 2 uses NumPy 2.2 and scikit-learn 1.7; see `stacked_model/requirements.txt`), so install each in its own environment.
+The Model 1 pins need Python 3.11 or 3.12. Model 1 and Model 2 pin different library versions (Model 1 uses NumPy 1.26 and scikit-learn 1.9, Model 2 uses NumPy 2.2 and scikit-learn 1.7; see `requirements.txt` and `stacked_model/requirements.txt`), so install each in its own environment.
 
 ## 🛠️ Installation
 
@@ -80,7 +80,7 @@ eval $(poetry env activate)
 ### Model 1 — Alternative: pip + pinned requirements
 
 ```bash
-python -m venv pulsebo_env
+python -m venv pulsebo_env             # Python 3.11 or 3.12
 source pulsebo_env/bin/activate        # Linux/Mac
 # pulsebo_env\Scripts\activate         # Windows PowerShell
 
@@ -107,7 +107,9 @@ Dependencies are pinned to exact versions so results don't drift between library
 releases: for Model 1, Poetry users get this from the committed `poetry.lock` and
 pip users from `requirements.txt`; Model 2 is pinned in
 `stacked_model/requirements.txt`. To reproduce the **published** numbers exactly,
-install from these pinned files rather than the version ranges in `pyproject.toml`.
+install from these pinned files rather than the version ranges in `pyproject.toml`,
+and use Python 3.11 or 3.12 for Model 1 (on Python 3.10, Poetry falls back to
+scikit-learn 1.7.2 instead of 1.9.0).
 If you re-run the analysis in a different environment, regenerate the pins
 (`poetry lock`, or `pip freeze > requirements.txt`) so they match the environment
 that produced your results.
@@ -312,15 +314,14 @@ This work builds on several open-source projects:
 
 ## 📝 Citation
 
-If you use this code or data, please cite:
+If you use this code or data, please cite the paper. It is not yet published; the journal and DOI will be added here on publication.
 
 ```bibtex
-@article{mondal2026dissolution,
-  title   = {Dissolution-Driven Interfacial Memory Enables Selective Cobalt and Nickel Separation},
-  author  = {Mondal, Priyam and Jeon, Sungsu and Yang, Chenlu and Rana, Ashutosh and Presz, Chase and Kim, Su Youn and Chen, James and Nguyen, James H. and Zhu, Cheng and Singh, Udayan and Kim, Jihye and Qiang, Zhe and Yue, Shuwen and Dick, Jeffrey E. and Dong, Qi},
-  journal = {<Journal>},
-  year    = {2026},
-  doi     = {<DOI>}
+@unpublished{mondal2026dissolution,
+  title  = {Dissolution-Driven Interfacial Memory Enables Selective Cobalt and Nickel Separation},
+  author = {Mondal, Priyam and Jeon, Sungsu and Yang, Chenlu and Rana, Ashutosh and Presz, Chase and Kim, Su Youn and Chen, James and Nguyen, James H. and Zhu, Cheng and Singh, Udayan and Kim, Jihye and Qiang, Zhe and Yue, Shuwen and Dick, Jeffrey E. and Dong, Qi},
+  year   = {2026},
+  note   = {Unpublished manuscript}
 }
 ```
 
