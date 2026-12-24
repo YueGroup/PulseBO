@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains molecular dynamics simulation input files and analysis scripts used to investigate the hydration structure of Ni²⁺ and Co²⁺ ions in SPC/E water under applied electric fields. The analysis focuses on radial distribution functions (RDFs) between the metal ions and water oxygen atoms, as well as coordination numbers and hydration-shell properties.
+This directory contains molecular dynamics simulation input files and analysis scripts used to investigate the hydration structure of Ni²⁺ and Co²⁺ ions in SPC/E water under applied electric fields. The analysis focuses on radial distribution functions (RDFs) between the metal ions and water oxygen atoms, as well as coordination numbers and hydration-shell properties.
 
 The main quantities analyzed include:
 
@@ -41,8 +41,8 @@ This directory contains Python scripts used to:
 ## Force Fields
 
 - **Water (SPC/E):** Berendsen, H. J. C.; Grigera, J. R.; Straatsma, T. P. *J. Phys. Chem.* **1987**, *91*, 6269–6271.
-- **Nicke/Cobalt:**  Babu, C. S.; Lim, C. *J. Phys. Chem. A* **2006**, *110*, 691-699.
-- **Sulfate Anion :** Cannon, W. R.; Pettitt, B. M.; McCammon, J. A. *J. Phys. Chem.* **1994**, *98*, 6225-6230.
+- **Nickel/Cobalt:** Babu, C. S.; Lim, C. *J. Phys. Chem. A* **2006**, *110*, 691-699.
+- **Sulfate anion:** Cannon, W. R.; Pettitt, B. M.; McCammon, J. A. *J. Phys. Chem.* **1994**, *98*, 6225-6230.
 
 
 
